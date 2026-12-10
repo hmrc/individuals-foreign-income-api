@@ -19,7 +19,7 @@ package api.routing
 import api.utils.UnitSpec
 import play.api.mvc.Handler
 import play.api.routing.Router
-import play.api.routing.sird._
+import play.api.routing.sird.*
 
 class VersionRoutingMapSpec extends UnitSpec {
 
