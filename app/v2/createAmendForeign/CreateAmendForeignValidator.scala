@@ -18,7 +18,7 @@ package v2.createAmendForeign
 
 import api.controllers.validators.RulesValidator
 import api.controllers.validators.resolvers.{ResolveParsedCountryCode, ResolveParsedNumber, ResolveStringPattern}
-import api.models.errors.{MtdError, CustomerRefFormatError}
+import api.models.errors.{CustomerRefFormatError, MtdError}
 import cats.data.Validated
 import cats.data.Validated.Valid
 import cats.implicits.toFoldableOps

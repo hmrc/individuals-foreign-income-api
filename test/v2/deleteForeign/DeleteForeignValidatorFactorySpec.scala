@@ -18,14 +18,7 @@ package v2.deleteForeign
 
 import api.controllers.validators.Validator
 import api.models.domain.{Nino, TaxYear}
-import api.models.errors.{
-  BadRequestError,
-  ErrorWrapper,
-  NinoFormatError,
-  RuleTaxYearNotSupportedError,
-  RuleTaxYearRangeInvalidError,
-  TaxYearFormatError
-}
+import api.models.errors.*
 import api.utils.UnitSpec
 import config.{ForeignIncomeConfig, MockForeignIncomeConfig}
 import v2.deleteForeign.model.request.DeleteForeignRequest
