@@ -38,6 +38,7 @@ class CreateAmendForeignControllerISpec extends IntegrationBaseSpec {
 
         val response: WSResponse = await(request().put(requestBodyJson))
         response.status shouldBe OK
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
 
       "any valid request is made for a Tax Year Specific (TYS) tax year" in new TysIfsTest {
@@ -48,6 +49,7 @@ class CreateAmendForeignControllerISpec extends IntegrationBaseSpec {
 
         val response: WSResponse = await(request().put(requestBodyJson))
         response.status shouldBe OK
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -111,6 +113,7 @@ class CreateAmendForeignControllerISpec extends IntegrationBaseSpec {
         val response: WSResponse = await(request().put(allInvalidValueRequestBodyJson))
         response.status shouldBe BAD_REQUEST
         response.json shouldBe Json.toJson(wrappedErrors)
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -328,6 +331,7 @@ class CreateAmendForeignControllerISpec extends IntegrationBaseSpec {
             val response: WSResponse = await(request().put(requestBodyJson))
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
@@ -361,6 +365,7 @@ class CreateAmendForeignControllerISpec extends IntegrationBaseSpec {
             val response: WSResponse = await(request().put(requestBodyJson))
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
