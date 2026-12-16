@@ -60,8 +60,6 @@ class VersionRoutingRequestHandler @Inject() (versionRoutingMap: VersionRoutingM
   override def routeRequest(request: RequestHeader): Option[Handler] = {
     implicit val correlationId: String = request.attrs.get(CorrelationIdKey).getOrElse(idGenerator.generateCorrelationId)
 
-    val requestWithCorrelationId: RequestHeader = request.addAttr(CorrelationIdKey, correlationId)
-
     def documentHandler: Option[Handler] = routeWith(versionRoutingMap.defaultRouter)(request)
 
     def apiHandler: Option[Handler] =
@@ -72,7 +70,7 @@ class VersionRoutingRequestHandler @Inject() (versionRoutingMap: VersionRoutingM
         case Right(version) =>
           versionRoutingMap.versionRouter(version) match {
             case Some(versionRouter) if config.endpointsEnabled(version) =>
-              routeWith(versionRouter)(requestWithCorrelationId)
+              routeWith(versionRouter)(request)
             case _ =>
               Some(unsupportedVersionAction)
           }
